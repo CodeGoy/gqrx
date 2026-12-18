@@ -7,6 +7,7 @@ import (
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/app"
 	"fyne.io/fyne/v2/container"
+	"fyne.io/fyne/v2/driver/desktop"
 	"fyne.io/fyne/v2/layout"
 	"fyne.io/fyne/v2/widget"
 
@@ -21,6 +22,9 @@ func main() {
 	g.Init()
 	a := app.New()
 	window := a.NewWindow("GQRX controller")
+	if deskWin, ok := window.(desktop.Window); ok {
+		deskWin.RequestAlwaysOnTop()
+	}
 	var demodButtons []fyne.CanvasObject
 	for i := 0; i < len(gqrx.Demods); i++ {
 		nb := widget.NewButton(gqrx.Demods[i], func() {
